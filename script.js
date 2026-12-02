@@ -35,7 +35,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   rail.setAttribute('aria-label', 'Page sections');
   document.body.appendChild(rail);
 
-  const SMALL_STEP = 0.025; // a small tick every 2.5% of the page
+  const SMALL_STEP = 0.05; // a small tick every 5% of the page
   const smallTicks = [];
   for (let f = 0; f <= 1.0001; f += SMALL_STEP) {
     const t = document.createElement('span');
@@ -76,14 +76,19 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   function update() {
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const f = Math.min(1, Math.max(0, window.scrollY / max));
-    marker.style.top = (f * 100) + '%';
+    marker.style.transform = 'translateY(' + (f * rail.clientHeight).toFixed(1) + 'px)';
     smallTicks.forEach((t) => t.classList.toggle('passed', +t.dataset.f <= f));
     let active = majors[0];
     majors.forEach((m) => { if (+m.tick.dataset.f <= f + 0.02) active = m; });
     majors.forEach((m) => m.tick.classList.toggle('active', m === active));
   }
 
-  window.addEventListener('scroll', update, { passive: true });
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  }, { passive: true });
   window.addEventListener('resize', layout);
   window.addEventListener('load', layout);
   layout();

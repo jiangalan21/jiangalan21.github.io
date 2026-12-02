@@ -87,7 +87,7 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
 #projects { scroll-margin-top: 4rem; }
 
 /* Left scroll rail: big ticks for section headers, small ticks between */
-.scroll-rail { position: fixed; left: 1.25rem; top: 18vh; bottom: 18vh; width: 7rem; z-index: 40; pointer-events: none; }
+.scroll-rail { position: fixed; left: 1.25rem; top: 32vh; bottom: 32vh; width: 7rem; z-index: 40; pointer-events: none; }
 .scroll-rail .tick { position: absolute; left: 0; height: 1px; width: 6px; background: var(--muted); opacity: .35; transition: opacity .2s ease, background-color .2s ease; }
 .scroll-rail .tick.passed { opacity: .7; }
 .scroll-rail .tick.major { width: 18px; height: 2px; opacity: .6; pointer-events: auto; cursor: pointer; }
@@ -96,7 +96,7 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
 .scroll-rail .tick-label { position: absolute; left: 26px; top: 50%; translate: 0 -50%; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; opacity: 0; transition: opacity .2s ease; }
 .scroll-rail .tick.major:hover .tick-label { opacity: 1; }
 .scroll-rail .tick.major.active .tick-label { color: var(--foreground); }
-.scroll-rail .marker { position: absolute; left: 0; width: 26px; height: 1px; background: var(--foreground); opacity: .9; transition: top .12s linear; }
+.scroll-rail .marker { position: absolute; left: 0; top: 0; width: 26px; height: 1px; background: var(--foreground); opacity: .9; will-change: transform; }
 @media (max-width: 1279px) { .scroll-rail { display: none; } }
 
 /* Buttons: soft filled pills instead of animated chrome borders */
