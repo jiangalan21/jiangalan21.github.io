@@ -82,8 +82,8 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
   color: var(--muted); transition: color .2s ease, background-color .2s ease;
 }
 .scroll-cue:hover { color: var(--foreground); background: var(--card); }
-.scroll-cue svg { animation: cue-bounce 2s ease-in-out infinite; }
-@keyframes cue-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.scroll-cue svg { display: block; animation: cue-bounce 1.6s cubic-bezier(.45, 0, .55, 1) infinite; will-change: transform; }
+@keyframes cue-bounce { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(10px); } }
 #projects { scroll-margin-top: 4rem; }
 
 /* Left scroll rail: big ticks for section headers, small ticks between */
@@ -208,5 +208,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--foreground); ou
   html { scroll-behavior: auto; }
   .card-effect-5, .card-effect-5:hover { transform: none; }
   .js-reveal .reveal:not(.is-visible) { opacity: 1; translate: none; }
-  .scroll-cue svg { animation: none; }
+  .scroll-cue svg { animation-duration: 2.4s; }
 }
