@@ -59,7 +59,7 @@ nav.fixed {
   padding-left: 1.5rem; padding-right: 1.5rem;
 }
 #mobile-menu { background: var(--background) !important; }
-nav ul a { color: var(--muted); letter-spacing: 0.01em; transition: color .5s var(--glide); }
+nav ul a { color: var(--muted); letter-spacing: 0.01em; transition: color .2s ease; }
 nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
 
 /* About */
@@ -70,8 +70,34 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
 #about svg path[fill="#0077B7"] { fill: var(--muted); }
 #about svg path[fill="#ffffff"] { fill: var(--background); }
 #about svg[fill="#FFFFFF"], #about svg[fill="#FFFFFF"] path { fill: var(--muted); }
-#about .space-x-3 a { transition: opacity .5s var(--glide); }
+#about .space-x-3 a { transition: opacity .2s ease; }
 #about .space-x-3 a:hover { opacity: .75; }
+
+/* Hero fills the first screen; projects start below the fold */
+#about.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 4.5rem; padding-bottom: 5.5rem; }
+#about.hero > div { margin-top: 0 !important; width: 100%; }
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0;
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px;
+  color: var(--muted); transition: color .2s ease, background-color .2s ease;
+}
+.scroll-cue:hover { color: var(--foreground); background: var(--card); }
+.scroll-cue svg { display: block; animation: cue-bounce 1.6s cubic-bezier(.45, 0, .55, 1) infinite; will-change: transform; }
+@keyframes cue-bounce { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(10px); } }
+#projects { scroll-margin-top: 4rem; }
+
+/* Left scroll rail: big ticks for section headers, small ticks between */
+.scroll-rail { position: fixed; left: 1.25rem; top: 18vh; bottom: 18vh; width: 7rem; z-index: 40; pointer-events: none; }
+.scroll-rail .tick { position: absolute; left: 0; height: 1px; width: 6px; background: var(--muted); opacity: .35; transition: opacity .2s ease, background-color .2s ease; }
+.scroll-rail .tick.passed { opacity: .7; }
+.scroll-rail .tick.major { width: 18px; height: 2px; opacity: .6; pointer-events: auto; cursor: pointer; }
+.scroll-rail .tick.major::before { content: ""; position: absolute; inset: -8px -4px; }
+.scroll-rail .tick.major.active { background: var(--foreground); opacity: 1; }
+.scroll-rail .tick-label { position: absolute; left: 26px; top: 50%; translate: 0 -50%; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; opacity: 0; transition: opacity .2s ease; }
+.scroll-rail .tick.major:hover .tick-label { opacity: 1; }
+.scroll-rail .tick.major.active .tick-label { color: var(--foreground); }
+.scroll-rail .marker { position: absolute; left: 0; width: 26px; height: 1px; background: var(--foreground); opacity: .9; transition: top .12s linear; }
+@media (max-width: 1279px) { .scroll-rail { display: none; } }
 
 /* Buttons: soft filled pills instead of animated chrome borders */
 .button-effect-1:before, .button-effect-1:after { display: none !important; }
@@ -81,7 +107,7 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
   font-weight: 500 !important;
   letter-spacing: 0.01em;
   border-radius: 999px !important;
-  transition: background-color .6s var(--glide), color .6s var(--glide), transform .6s var(--glide);
+  transition: background-color .25s ease, color .25s ease;
 }
 .button-effect-1:hover button { background: var(--foreground); color: var(--background); }
 
@@ -98,7 +124,7 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
   box-shadow: none !important;
   background: var(--card);
   scale: 1 !important;
-  transition: transform .7s var(--glide), background-color .7s var(--glide), box-shadow .7s var(--glide) !important;
+  transition: transform .3s var(--glide), background-color .3s ease, box-shadow .3s ease, opacity .9s var(--glide), translate .9s var(--glide) !important;
 }
 .card-effect-5:hover {
   transform: translateY(-4px);
@@ -122,7 +148,7 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
   color: var(--foreground);
 }
 .bg-card .text-center > :nth-child(2) { color: var(--muted); font-size: 0.95rem; margin-top: 0.15rem; height: auto; }
-.bg-card img { transition: transform .8s var(--glide); }
+.bg-card img { transition: transform .4s var(--glide); }
 .card-effect-5:hover .aspect-video img { transform: scale(1.03); }
 
 .bg-card span.border {
@@ -132,7 +158,7 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
   font-size: 0.78rem;
   padding: 0.2rem 0.7rem !important;
 }
-.bg-card span.border svg { filter: grayscale(1) brightness(1.1); opacity: .8; width: 16px; height: 16px; }
+.bg-card span.border svg { width: 16px; height: 16px; }
 .bg-card > p { color: var(--foreground); opacity: .88; }
 
 /* "What I learned" */
@@ -146,7 +172,7 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
 .feature-card { display: block; width: 100%; }
 .feature-inner { display: grid; gap: 1.5rem; padding: 1.5rem; height: 100%; }
 .feature-media { aspect-ratio: 16 / 10; background: var(--card); }
-.feature-media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; transition: transform .9s var(--glide); }
+.feature-media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; transition: transform .45s var(--glide); }
 .feature-card:hover .feature-media img { transform: scale(1.03); }
 .feature-body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; align-self: center; min-width: 0; }
 .feature-tag { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
@@ -154,14 +180,14 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
 .feature-sub { color: var(--muted); font-size: 0.95rem; }
 .feature-body p { color: var(--foreground); opacity: .88; line-height: 1.6; max-width: 34rem; }
 .feature-cta { margin-top: 0.4rem; color: var(--foreground); }
-.feature-cta::after, .see-all::after { content: ""; display: block; height: 1px; background: currentColor; opacity: .35; transform-origin: left; transition: opacity .6s var(--glide); }
+.feature-cta::after, .see-all::after { content: ""; display: block; height: 1px; background: currentColor; opacity: .35; transform-origin: left; transition: opacity .25s ease; }
 .feature-card:hover .feature-cta::after { opacity: .9; }
 @media (min-width: 768px) {
   .feature-inner { grid-template-columns: 3fr 2fr; gap: 2.5rem; padding: 2rem 2.5rem 2rem 1.5rem; }
 }
 
 /* See all projects */
-.see-all { align-self: flex-start; color: var(--muted); transition: color .6s var(--glide); }
+.see-all { align-self: flex-start; color: var(--muted); transition: color .25s ease; }
 .see-all:hover { color: var(--foreground); }
 .see-all:hover::after { opacity: .9; }
 
@@ -169,16 +195,18 @@ nav ul a:hover, nav ul a[aria-current="page"] { color: var(--foreground); }
 #stuff ul li { color: var(--foreground); opacity: .88; }
 #stuff .w-full.text-left > h3 { color: var(--muted); }
 #stuff .rounded-lg { border-radius: 1rem; }
-#stuff img { transition: transform 1s var(--glide) !important; }
+#stuff img { transition: transform .45s var(--glide) !important; }
 
 /* Gentle glide-in as content scrolls into view (only when script.js has run) */
-.js-reveal .reveal { transition: opacity 1s var(--glide), transform 1s var(--glide), background-color .7s var(--glide), box-shadow .7s var(--glide) !important; }
-.js-reveal .reveal:not(.is-visible) { opacity: 0; transform: translateY(18px); }
+/* Uses `translate` so it never slows down the hover `transform` */
+.js-reveal .reveal { transition: opacity .9s var(--glide), translate .9s var(--glide), transform .3s var(--glide), background-color .3s ease, box-shadow .3s ease !important; }
+.js-reveal .reveal:not(.is-visible) { opacity: 0; translate: 0 18px; }
 
 /* Access */
 a:focus-visible, button:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; border-radius: 0.75rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card-effect-5, .card-effect-5:hover { transform: none; }
-  .js-reveal .reveal:not(.is-visible) { opacity: 1; transform: none; }
+  .js-reveal .reveal:not(.is-visible) { opacity: 1; translate: none; }
+  .scroll-cue svg { animation-duration: 2.4s; }
 }

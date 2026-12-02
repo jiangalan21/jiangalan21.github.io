@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="styles.css?v=2026-12-01c">
+<link rel="stylesheet" href="theme.css?v=2026-12-01c">
 </head>
 <body class="antialiased">
 
@@ -37,13 +37,13 @@
       <a href="#about" class="text-lg mobile-nav-link">About</a>
     </li>
     <li class="md:hidden px-10 py-4 opacity-80 hover:opacity-100 transition-opacity">
-      <a href="#projects" class="text-lg mobile-nav-link">Projects</a>
+      <a href="/projects.html" class="text-lg mobile-nav-link">Projects</a>
     </li>
   </ul>
 
   <ul class="hidden md:flex space-x-4">
     <li><a href="#about" class="text-sm md:text-base">About</a></li>
-    <li><a href="#projects" class="text-sm md:text-base">Projects</a></li>
+    <li><a href="/projects.html" class="text-sm md:text-base">Projects</a></li>
     <li><a href="#stuff" class="text-sm md:text-base">Stuff</a></li>
   </ul>
 
@@ -52,7 +52,7 @@
 <div class="flex flex-col items-center space-y-20 md-space-y-32">
 
   <!-- About Section-->
-  <section id="about" class="w-full px-4 md:px-8 lg:px-16">
+  <section id="about" class="hero w-full px-4 md:px-8 lg:px-16">
 
     <div class="max-w-7xl mx-auto grid gap-8 md:grid-cols-2 md:gap-12 md:items-center text-center md:text-left mt-16 md:mt-24">
 
@@ -128,6 +128,10 @@
       </div>
 
     </div>
+
+    <a href="#projects" class="scroll-cue" aria-label="Scroll to projects">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
 
   </section>
 
@@ -357,6 +361,6 @@
 
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=2026-12-01c"></script>
 </body>
 </html>
