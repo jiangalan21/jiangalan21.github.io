@@ -1,10 +1,10 @@
 /* Matte minimal theme. Loads after the compiled Tailwind build (styles.css) and overrides it. */
 
 :root {
-  --background: #1d1d1f;   /* matte dark grey page */
+  --background: #141415;   /* matte near-black page */
   --foreground: #dcd8d2;   /* soft off-white text */
-  --card: #141415;         /* cards sit a step darker than the page, no outlines */
-  --card-hover: #111112;
+  --card: #0b0b0c;         /* cards sit a step darker than the page, no outlines */
+  --card-hover: #080809;
   --subcard: transparent;
   --muted: #8f8b86;
   --faint: #2a2a2c;
