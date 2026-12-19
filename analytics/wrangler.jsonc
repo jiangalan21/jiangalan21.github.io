@@ -1,0 +1,26 @@
+{
+  // Cloudflare Worker that collects page events from jiangalan21.github.io and serves a private dashboard.
+  "name": "portfolio-analytics",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "analytics",
+      // The "analytics" D1 database in aj's Cloudflare account
+      "database_id": "f88fdcfd-1a6f-4543-8f38-eb734350e91e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "SITE_ORIGIN": "https://jiangalan21.github.io",
+    // Cloudflare Access: team domain (e.g. aj.cloudflareaccess.com) and the app's AUD tag, filled in during setup
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    "OWNER_EMAIL": ""
+  },
+  // SALT_SECRET is a secret: `npx wrangler secret put SALT_SECRET`
+  "triggers": { "crons": ["17 9 * * *"] },
+  "observability": { "enabled": true }
+}
