@@ -8,8 +8,8 @@
     {
       "binding": "DB",
       "database_name": "analytics",
-      // Filled in after `npx wrangler d1 create analytics` (see README)
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // The "analytics" D1 database in aj's Cloudflare account
+      "database_id": "f88fdcfd-1a6f-4543-8f38-eb734350e91e",
       "migrations_dir": "migrations"
     }
   ],
