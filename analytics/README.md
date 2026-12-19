@@ -46,7 +46,7 @@ Don't use "Connect to Git" on the Worker page: the GitHub Action below deploys i
 5. Merge to `main`. The Action creates the table, deploys the Worker and sets the salt. If Cloudflare asks you to choose a workers.dev subdomain first, pick one and re-run the workflow.
 6. Put the Worker's address (`https://portfolio-analytics.<subdomain>.workers.dev`) in `E` at the top of `/a.js`, and bump `?v=` on the script tags.
 7. Zero Trust → (choose a team name, Free plan) → Access → Applications → Add → Self-hosted. Domain: `portfolio-analytics.<subdomain>.workers.dev`, path `dash`. Policy: Allow, Include → Emails → your email. Protect only `/dash`, not the whole Worker, or the beacon gets blocked.
-8. Copy the application's AUD tag and your team domain (`<team>.cloudflareaccess.com`) into `ACCESS_AUD`, `ACCESS_TEAM_DOMAIN` and `OWNER_EMAIL` in `wrangler.jsonc`, then merge again.
+8. Copy the application's AUD tag and your team domain (`<team>.cloudflareaccess.com`) into `ACCESS_AUD` and `ACCESS_TEAM_DOMAIN` in `wrangler.jsonc`, add your email as an `OWNER_EMAIL` repository secret (kept out of the public repo), then merge again.
 
 The dashboard is at `/dash` (`?range=7`, `30` or `90`). Without a valid Access sign-in for `OWNER_EMAIL` it returns 403, even if Access is misconfigured.
 
