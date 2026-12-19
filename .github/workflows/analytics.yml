@@ -45,6 +45,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       SALT_SECRET: ${{ secrets.SALT_SECRET }}
+      OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
     steps:
       - uses: actions/checkout@v4
       - name: Skip until Cloudflare is set up
@@ -73,3 +74,6 @@ jobs:
       - name: Set the visitor-hash salt
         if: steps.ready.outputs.go == 'true'
         run: printf '%s' "$SALT_SECRET" | npx wrangler secret put SALT_SECRET
+      - name: Set the dashboard owner's email
+        if: steps.ready.outputs.go == 'true' && env.OWNER_EMAIL != ''
+        run: printf '%s' "$OWNER_EMAIL" | npx wrangler secret put OWNER_EMAIL

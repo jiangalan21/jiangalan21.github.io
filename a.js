@@ -2,7 +2,7 @@
    Visit any page with ?notrack to stop counting this browser (?track turns it back on).
    Custom events: window.aj.track('name', { any: 'props' }) or data-track="name" on a link. */
 (function () {
-  var E = ''; // Worker address, set once it is deployed (see analytics/README.md)
+  var E = 'https://portfolio-analytics.jiangalan21.workers.dev';
   var aj = (window.aj = window.aj || {});
   aj.track = function () {};
   try {

@@ -17,10 +17,9 @@
     "SITE_ORIGIN": "https://jiangalan21.github.io",
     // Cloudflare Access: team domain (e.g. aj.cloudflareaccess.com) and the app's AUD tag, filled in during setup
     "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": "",
-    "OWNER_EMAIL": ""
+    "ACCESS_AUD": ""
   },
-  // SALT_SECRET is a secret: `npx wrangler secret put SALT_SECRET`
+  // SALT_SECRET and OWNER_EMAIL are Worker secrets, set by the GitHub Action from repository secrets
   "triggers": { "crons": ["17 9 * * *"] },
   "observability": { "enabled": true }
 }
