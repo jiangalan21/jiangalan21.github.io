@@ -1,5 +1,5 @@
 # Tests the analytics Worker on every change, and deploys it to Cloudflare from main
-# once the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets exist.
+# once the CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and SALT_SECRET repository secrets exist.
 name: Analytics Worker
 
 on:
@@ -44,12 +44,13 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SALT_SECRET: ${{ secrets.SALT_SECRET }}
     steps:
       - uses: actions/checkout@v4
       - name: Skip until Cloudflare is set up
         id: ready
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || grep -q '"database_id": "00000000' wrangler.jsonc; then
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$SALT_SECRET" ] || grep -q '"database_id": "00000000' wrangler.jsonc; then
             echo "Cloudflare secrets or the D1 database id are not set yet; skipping deploy (see analytics/README.md)."
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
@@ -69,3 +70,6 @@ jobs:
       - name: Deploy Worker
         if: steps.ready.outputs.go == 'true'
         run: npx wrangler deploy
+      - name: Set the visitor-hash salt
+        if: steps.ready.outputs.go == 'true'
+        run: printf '%s' "$SALT_SECRET" | npx wrangler secret put SALT_SECRET

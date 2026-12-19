@@ -35,16 +35,18 @@ Floods of more than 30 events a minute from one visitor are dropped entirely. `r
 
 Open the site once with `?notrack` (for example `https://jiangalan21.github.io/?notrack`) on each browser you use. That browser stops being counted until you visit with `?track`. Browsers with Global Privacy Control on are never counted.
 
-## One-time setup (about 10 minutes)
+## One-time setup (dashboard only, about 15 minutes)
 
-1. Create a free account at dash.cloudflare.com.
-2. In this folder: `npm ci`, `npx wrangler login`, then `npx wrangler d1 create analytics`. Put the printed `database_id` into `wrangler.jsonc`.
-3. `npx wrangler secret put SALT_SECRET` and paste a long random string (for example from `openssl rand -hex 32`).
-4. `npm run deploy`. Note the address it prints, like `https://portfolio-analytics.<you>.workers.dev`.
-5. Put that address in `E` at the top of `/a.js`, and bump `?v=` on the script tags.
-6. Cloudflare dashboard → Zero Trust → Access → Applications → Add a self-hosted app for `portfolio-analytics.<you>.workers.dev/dash`, with a policy that allows only your email. Copy the app's **AUD tag**.
-7. In `wrangler.jsonc` set `ACCESS_TEAM_DOMAIN` (like `<team>.cloudflareaccess.com`), `ACCESS_AUD` and `OWNER_EMAIL`, then deploy again.
-8. For automatic deploys from GitHub: create an API token with the "Edit Cloudflare Workers" template plus D1 edit, then add repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. After that, every push to `main` that touches `analytics/` tests and deploys.
+Don't use "Connect to Git" on the Worker page: the GitHub Action below deploys it.
+
+1. Cloudflare dashboard → Storage & Databases → D1 → Create database named `analytics`. Copy its database ID into `wrangler.jsonc`.
+2. Copy your Account ID (account home page, right side).
+3. My Profile → API Tokens → Create Token → "Edit Cloudflare Workers" template, and add the permission Account → D1 → Edit. Copy the token.
+4. GitHub repo → Settings → Secrets and variables → Actions → add `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `SALT_SECRET` (any long random string, at least 32 characters).
+5. Merge to `main`. The Action creates the table, deploys the Worker and sets the salt. If Cloudflare asks you to choose a workers.dev subdomain first, pick one and re-run the workflow.
+6. Put the Worker's address (`https://portfolio-analytics.<subdomain>.workers.dev`) in `E` at the top of `/a.js`, and bump `?v=` on the script tags.
+7. Zero Trust → (choose a team name, Free plan) → Access → Applications → Add → Self-hosted. Domain: `portfolio-analytics.<subdomain>.workers.dev`, path `dash`. Policy: Allow, Include → Emails → your email. Protect only `/dash`, not the whole Worker, or the beacon gets blocked.
+8. Copy the application's AUD tag and your team domain (`<team>.cloudflareaccess.com`) into `ACCESS_AUD`, `ACCESS_TEAM_DOMAIN` and `OWNER_EMAIL` in `wrangler.jsonc`, then merge again.
 
 The dashboard is at `/dash` (`?range=7`, `30` or `90`). Without a valid Access sign-in for `OWNER_EMAIL` it returns 403, even if Access is misconfigured.
 

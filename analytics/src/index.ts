@@ -34,13 +34,14 @@ export default {
         return new Response(null, { status: 400, headers: cors(env) });
       }
       if (!body || typeof body !== "object") return new Response(null, { status: 400, headers: cors(env) });
-      await collect(request, env, body as Record<string, unknown>, "beacon");
+      // Without the salt, visitor hashes would be guessable, so nothing is stored until it's set.
+      if (env.SALT_SECRET) await collect(request, env, body as Record<string, unknown>, "beacon");
       return new Response(null, { status: 204, headers: cors(env) });
     }
 
     // Fallback for visitors without JavaScript: <noscript><img src=".../p.gif?p=/path"></noscript>
     if (url.pathname === "/p.gif" && request.method === "GET") {
-      ctx.waitUntil(collect(request, env, { t: "pv", p: url.searchParams.get("p") }, "pixel").catch(() => false));
+      if (env.SALT_SECRET) ctx.waitUntil(collect(request, env, { t: "pv", p: url.searchParams.get("p") }, "pixel").catch(() => false));
       return new Response(GIF, { headers: { "Content-Type": "image/gif", "Cache-Control": "no-store" } });
     }
 
