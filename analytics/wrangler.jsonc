@@ -16,7 +16,7 @@
   "vars": {
     "SITE_ORIGIN": "https://jiangalan21.github.io",
     // Cloudflare Access: team domain (e.g. aj.cloudflareaccess.com) and the app's AUD tag, filled in during setup
-    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_TEAM_DOMAIN": "muddy-star-16d2.cloudflareaccess.com",
     "ACCESS_AUD": "51bec666a07ef415706e9163013564bae700d98f02d5cfc9940806e07b6e1a0b"
   },
   // SALT_SECRET and OWNER_EMAIL are Worker secrets, set by the GitHub Action from repository secrets
