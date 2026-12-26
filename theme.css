@@ -210,3 +210,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--foreground); ou
   .js-reveal .reveal:not(.is-visible) { opacity: 1; translate: none; }
   .scroll-cue svg { animation-duration: 2.4s; }
 }
+
+/* The void (shared with Lane): dark grey space, drifting dust, slow streams of light. Layer built by void.js. */
+html { background: radial-gradient(ellipse at 78% 0%, #26272b 0%, var(--background) 45%, #0b0b0c 100%) fixed; }
+body { background: transparent; }
+.void { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.void-streams { position: absolute; left: -4%; width: 108%; height: 100%; animation: void-drift 16s ease-in-out infinite alternate; }
+.void-streams path { stroke: #fff; }
+.void-streams .thread { stroke-opacity: .28; stroke-width: 1; }
+.void-streams .thread.faint { stroke-opacity: .14; }
+.void-streams .haze { stroke-opacity: .07; stroke-width: 34; filter: blur(14px); }
+.void-streams .haze.wide { stroke-opacity: .045; stroke-width: 60; filter: blur(24px); }
+.void .dust { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: void-twinkle 5s ease-in-out infinite; }
+@keyframes void-drift { from { transform: translate(-30px, 0); } to { transform: translate(30px, -16px); } }
+@keyframes void-twinkle { 0%, 100% { opacity: var(--o); } 50% { opacity: .06; } }
+@media (prefers-reduced-motion: reduce) { .void-streams, .void .dust { animation: none; } }
