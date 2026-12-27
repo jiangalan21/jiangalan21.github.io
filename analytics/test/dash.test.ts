@@ -82,6 +82,17 @@ describe("GET /dash", () => {
   });
 });
 
+describe("routing", () => {
+  it("sends the bare Worker address to /dash and accepts a trailing slash", async () => {
+    const root = await call(new Request("https://analytics.example.workers.dev/"));
+    expect(root.status).toBe(302);
+    expect(root.headers.get("Location")).toBe("https://analytics.example.workers.dev/dash");
+    mockCerts();
+    const res = await dash(await token(), "/?range=7");
+    expect(res.status).toBe(200);
+  });
+});
+
 describe("retention", () => {
   it("deletes events older than about 13 months", async () => {
     await beacon({ t: "pv", p: "/" });

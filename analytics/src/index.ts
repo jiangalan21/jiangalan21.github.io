@@ -22,9 +22,12 @@ function cors(env: Env): HeadersInit {
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    // Tolerate a trailing slash (/dash/) and send the bare Worker address to the dashboard.
+    const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+    if (path === "/" && request.method === "GET") return Response.redirect(new URL("/dash", url).toString(), 302);
 
     // Beacon from the site: sendBeacon posts a small JSON string as text/plain (no CORS preflight).
-    if (url.pathname === "/e" && request.method === "POST") {
+    if (path === "/e" && request.method === "POST") {
       const text = await request.text();
       if (text.length > MAX_BODY) return new Response(null, { status: 413, headers: cors(env) });
       let body: unknown;
@@ -40,12 +43,12 @@ export default {
     }
 
     // Fallback for visitors without JavaScript: <noscript><img src=".../p.gif?p=/path"></noscript>
-    if (url.pathname === "/p.gif" && request.method === "GET") {
+    if (path === "/p.gif" && request.method === "GET") {
       if (env.SALT_SECRET) ctx.waitUntil(collect(request, env, { t: "pv", p: url.searchParams.get("p") }, "pixel").catch(() => false));
       return new Response(GIF, { headers: { "Content-Type": "image/gif", "Cache-Control": "no-store" } });
     }
 
-    if (url.pathname === "/dash" && request.method === "GET") {
+    if (path === "/dash" && request.method === "GET") {
       const email = await verifyAccess(request, env);
       if (!email) return new Response("Not authorized", { status: 403 });
       const asked = Number(url.searchParams.get("range"));
@@ -61,7 +64,7 @@ export default {
       });
     }
 
-    if (url.pathname === "/robots.txt") {
+    if (path === "/robots.txt") {
       return new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain" } });
     }
 
