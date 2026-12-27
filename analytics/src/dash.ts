@@ -22,7 +22,16 @@ export type DashData = {
   browsers: Row[];
   events: Row[];
   bots: Row[];
+  recent: RecentRow[];
 };
+
+export type RecentRow = {
+  ts: number; type: string; name: string | null; path: string; referrer: string | null;
+  visitor: string; country: string | null; browser: string | null; os: string | null; device: string | null;
+  duration_ms: number | null; interacted: number; is_bot: number; bot_reason: string | null;
+};
+const RECENT_LIMIT = 100;
+const TIME_ZONE = "America/Los_Angeles";
 
 const HUMAN_PV = "type = 'pv' AND is_bot = 0";
 
@@ -56,7 +65,7 @@ async function top(env: Env, column: string, since: number, where = HUMAN_PV, li
 export async function loadDash(env: Env, range: number, now = Date.now()): Promise<DashData> {
   const today = Math.floor(now / DAY) * DAY;
   const since = today - (range - 1) * DAY;
-  const [current, previous, dailyRows, pages, referrers, countries, devices, browsers, events, bots] = await Promise.all([
+  const [current, previous, dailyRows, pages, referrers, countries, devices, browsers, events, bots, recent] = await Promise.all([
     totals(env, since, now + 1),
     totals(env, since - range * DAY, since),
     env.DB.prepare(
@@ -77,6 +86,10 @@ export async function loadDash(env: Env, range: number, now = Date.now()): Promi
     top(env, "browser", since),
     top(env, "name", since, "type = 'ev' AND is_bot = 0", 12),
     top(env, "bot_reason", since, "is_bot = 1"),
+    env.DB.prepare(
+      `SELECT ts, type, name, path, referrer, visitor, country, browser, os, device, duration_ms, interacted, is_bot, bot_reason
+       FROM events ORDER BY ts DESC LIMIT ${RECENT_LIMIT}`,
+    ).all<RecentRow>(),
   ]);
 
   // Every day in the range gets a point, including days with no visits.
@@ -88,7 +101,7 @@ export async function loadDash(env: Env, range: number, now = Date.now()): Promi
   }
   return {
     range, since, totals: current, previous, daily,
-    pages: pages.results, referrers, countries, devices, browsers, events, bots,
+    pages: pages.results, referrers, countries, devices, browsers, events, bots, recent: recent.results,
   };
 }
 
@@ -159,6 +172,25 @@ const BOT_REASON: Record<string, string> = {
   "quick-exit": "Left in under 1s",
 };
 
+const timeFmt = new Intl.DateTimeFormat("en-US", {
+  timeZone: TIME_ZONE, month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit",
+});
+
+function feed(rows: RecentRow[]): string {
+  if (!rows.length) return `<p class="empty">No activity yet.</p>`;
+  const body = rows
+    .map((r) => {
+      const what = r.type === "ev" ? `Event <b>${esc(r.name)}</b> on` : "Viewed";
+      const from = r.referrer ? ` from ${esc(r.referrer)}` : "";
+      const stay = r.type === "pv" ? (r.duration_ms == null ? "still open / no exit sent" : `stayed ${fmtDur(r.duration_ms)}${r.interacted ? "" : ", no interaction"}`) : "";
+      const who = [r.country, r.device, r.browser && r.os ? `${r.browser} on ${r.os}` : r.browser].filter(Boolean).map(esc).join(" · ");
+      const bot = r.is_bot ? `<span class="tag">Bot: ${esc(BOT_REASON[r.bot_reason ?? ""] ?? r.bot_reason ?? "flagged")}</span>` : "";
+      return `<tr class="${r.is_bot ? "is-bot" : ""}"><td class="when">${esc(timeFmt.format(r.ts))}</td><td><span class="vis" title="Visitor ID (changes daily)">${esc(r.visitor.slice(0, 6))}</span></td><td>${what} <span class="lbl">${esc(r.path)}</span>${from}${bot}<div class="sub">${who}${who && stay ? " · " : ""}${esc(stay)}</div></td></tr>`;
+    })
+    .join("");
+  return `<table class="feed"><tr><th>Time (Pacific)</th><th>Visitor</th><th>Activity</th></tr>${body}</table>`;
+}
+
 export function renderDash(d: DashData, email: string): string {
   const t = d.totals, p = d.previous;
   const pages = d.pages.length
@@ -193,7 +225,10 @@ svg{width:100%;height:auto;display:block}.grid{stroke:var(--faint)}.axis{fill:va
 table{width:100%;border-collapse:collapse}td,th{padding:.35rem 0;font-size:.9rem}th{text-align:right;color:var(--muted);font-weight:500;font-size:.75rem}th:first-child{text-align:left}
 td{position:relative}.num{text-align:right;font-variant-numeric:tabular-nums;width:5.5rem}
 .lbl{position:relative;word-break:break-all}.meter{position:absolute;left:0;top:15%;height:70%;background:var(--faint);border-radius:4px}
-.empty{color:var(--muted)}.note{color:var(--muted);font-size:.8rem;margin-top:2rem}
+.empty{color:var(--muted)}
+.feed td{vertical-align:top;padding:.55rem .75rem .55rem 0;border-top:1px solid var(--faint)}.feed th{text-align:left}
+.feed .when{white-space:nowrap;color:var(--muted);width:9.5rem;font-variant-numeric:tabular-nums}.feed .vis{font:12px ui-monospace,monospace;color:var(--accent)}
+.feed .sub{color:var(--muted);font-size:.8rem}.feed tr.is-bot{opacity:.5}.tag{margin-left:.5rem;font-size:.72rem;padding:.05rem .45rem;border-radius:999px;background:var(--faint);color:var(--down)}.note{color:var(--muted);font-size:.8rem;margin-top:2rem}
 </style></head><body><main>
 <header><h1>Portfolio analytics</h1><nav>${ranges}</nav></header>
 <div class="tiles">
@@ -212,6 +247,7 @@ ${table("Browsers", d.browsers)}
 ${table("Custom events", d.events, "No custom events yet")}
 ${table(`Bots filtered out (${fmtInt(botsTotal)})`, bots, "No bots caught")}
 </div>
+<section class="card" style="margin-bottom:1rem"><h2>Recent activity (latest ${RECENT_LIMIT}, bots included and dimmed)</h2>${feed(d.recent)}</section>
 <p class="note">Last ${d.range} days, UTC. Visitors are counted per day with a salted hash that changes daily; no cookies, no raw IPs. Bots are kept out of every number above. Signed in as ${esc(email)}.</p>
 </main></body></html>`;
 }

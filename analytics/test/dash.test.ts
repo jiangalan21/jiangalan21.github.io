@@ -72,7 +72,17 @@ describe("GET /dash", () => {
     expect(html).toContain("/projects.html");
     expect(html).toContain("resume_open");
     expect(html).toContain("Crawler or script");
-    expect(html).not.toContain("/secret-bot-page");
+    const pagesTable = html.slice(html.indexOf("<h2>Pages</h2>"), html.indexOf("<h2>Referrers</h2>"));
+    expect(pagesTable).toContain("/projects.html");
+    expect(pagesTable).not.toContain("/secret-bot-page");
+    // The activity feed lists every hit, newest first, with bots marked
+    const feed = html.slice(html.indexOf("Recent activity"));
+    expect(feed).toContain('class="is-bot"');
+    expect(feed).toContain("Bot: Crawler or script");
+    expect(feed).toContain("/secret-bot-page");
+    expect(feed).toContain("stayed 30s");
+    expect(feed).toContain("Event <b>resume_open</b>");
+    expect(feed).toMatch(/[A-Z][a-z]{2} \d{1,2}, \d{1,2}:\d{2}:\d{2} [AP]M/);
     expect(html).not.toContain("<script>alert(1)</script>");
     expect(html).toContain("&lt;script&gt;");
     // 3 human pageviews from 3 visitors
