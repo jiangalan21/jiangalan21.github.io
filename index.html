@@ -141,11 +141,11 @@
     <div class="max-w-7xl mx-auto flex flex-col items-center mt-16 md:mt-24 space-y-12">
 
       <div class="section-head w-full space-y-3">
-        <h1 class="leading-tight text-3xl md:text-4xl lg:text-5xl font-bold gradient-text-yellow pb-1">Projects</h1>
+        <h1 class="leading-tight text-3xl md:text-4xl lg:text-5xl font-bold gradient-text-yellow pb-1"><a href="/projects.html" class="section-link">Projects</a></h1>
         <svg class="fleur" viewBox="0 0 64 88.04" fill="url(#chrome-fl)" role="img" aria-label="Fleur-de-lis"><use href="#fleur"/></svg>
       </div>
 
-      <div class="w-full grid gap-8 md:grid-cols-2 lg:grid-cols-3 justify-items-center">
+      <div class="landing-grid w-full grid gap-8 md:grid-cols-2 lg:grid-cols-3 justify-items-center">
 
         <!-- Project Card - onda -->
         <a href="https://ondamap.app/" data-track="onda_site_open" target="_blank" rel="noopener noreferrer">
@@ -190,17 +190,7 @@
                 Expo
               </span>
             </div>
-            <p class="text-sm md:text-base leading-relaxed flex-grow">A private-by-default social app for making plans with the people you actually hang out with. Post a Move (pickup basketball, dinner, a study session), choose exactly which friends or Circles can see it, and they get a push. Not ready to commit? Float a Headcount that turns into a real Move once enough people are in. Built map-first with real-time Firestore sync, Cloud Functions for notifications, and background geofencing that tracks who actually shows up.</p>
-
-            <div class="learned">
-              <h4>What I learned</h4>
-              <ul>
-                <li>Modeled denormalized Firestore data with security rules that enforce each Move&rsquo;s audience</li>
-                <li>Built real-time sync and server-sent push notifications with Cloud Functions</li>
-                <li>Shipped background geofencing on iOS and Android with Expo</li>
-                <li>Kept a strict-TypeScript React Native codebase testable with Jest</li>
-              </ul>
-            </div>
+            <p class="text-sm md:text-base leading-relaxed flex-grow">A private-by-default social app for making plans with the friends you actually hang out with.</p>
           </div>
         </div>
         </a>
@@ -230,23 +220,14 @@
                 </svg>
                 TypeScript
               </span>
-              <span class="flex items-center gap-2 border border-blue-600 rounded-2xl py-1 px-3">
-                <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path fill="#336791" d="M17.128 0a10.134 10.134 0 00-2.755.403l-.063.02A10.922 10.922 0 0012.6.258C11.422.238 10.408.524 9.594 1 8.79.721 7.122.24 5.364.336 4.14.403 2.804.775 1.814 1.82.824 2.865.305 4.482.415 6.682c.03.607.203 1.597.49 2.879s.69 2.783 1.193 4.046c.503 1.262 1.094 2.271 1.83 2.8.366.265.797.43 1.238.376.284-.036.557-.17.788-.38.12-.109.217-.23.313-.358.21.33.43.64.673.92.577.678 1.218 1.139 1.907 1.224.4.05.81-.046 1.178-.242.124.82.195 1.643.217 2.457.03 1.1-.006 2.02-.106 2.55-.165.86-.458 1.403-.747 1.71a.756.756 0 01-.324.213c-.17.048-.523.048-.888-.262a4.06 4.06 0 01-.853-1.335 15.905 15.905 0 01-.734-2.996 1.07 1.07 0 00-1.056-.898 1.07 1.07 0 00-1.058 1.244c.12.763.306 1.79.618 2.854.312 1.064.779 2.177 1.551 3.009.773.833 1.896 1.393 3.207 1.293 1.08-.082 1.999-.548 2.697-1.258.697-.71 1.163-1.661 1.44-2.643.276-.982.352-2.002.34-2.99-.011-.804-.082-1.606-.186-2.386.14-.17.265-.36.374-.573.273-.527.42-1.152.47-1.846.055.02.112.035.172.045 1.32.22 2.42-.176 3.19-1.007.77-.83 1.22-2.07 1.29-3.55.21-4.39-2.11-8.46-6.29-9.44zm-2.37 12.515c-.476.05-.894-.125-1.256-.5-.362-.373-.654-.944-.884-1.645-.23-.7-.386-1.51-.468-2.39a15.88 15.88 0 01-.045-1.88c.024-.748.1-1.449.22-2.09a8.518 8.518 0 01.494-1.734c.223-.526.497-.954.818-1.247.32-.293.67-.43 1.056-.41.428.022.797.21 1.12.543.322.335.589.798.8 1.362.21.564.362 1.213.453 1.923.09.71.12 1.458.083 2.215-.038.757-.145 1.468-.3 2.097a5.782 5.782 0 01-.616 1.668c-.274.47-.61.83-1.015.935-.152.04-.31.05-.46.034v-.001z"/>
+              <span class="flex items-center gap-2 border border-indigo-500 rounded-2xl py-1 px-3">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4D72F3" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
                 </svg>
-                PostgreSQL
+                DynamoDB
               </span>
             </div>
-            <p class="text-sm md:text-base leading-relaxed flex-grow">A sporadic-notification diary app, similar to BeReal, that sends push notifications prompting spontaneous multi-media memory entries into a personal library. Built with a secure AWS S3 media pipeline for low-latency uploads, with AI-powered categorization and PostgreSQL-based retrieval to help you document your life's story without the noise of social media.</p>
-
-            <div class="learned">
-              <h4>What I learned</h4>
-              <ul>
-                <li>Took a product from a written problem statement to a Figma prototype to React</li>
-                <li>Designed private media uploads to S3 with presigned URLs</li>
-                <li>Shaped notifications as the core feature, not an add-on</li>
-              </ul>
-            </div>
+            <p class="text-sm md:text-base leading-relaxed flex-grow">A diary app that pings you at a random moment each day to save a memory, built serverless on AWS.</p>
           </div>
         </div>
         </a>
@@ -290,16 +271,7 @@
                 Supabase
               </span>
             </div>
-            <p class="text-sm md:text-base leading-relaxed flex-grow">A morning routine app from LAHacks 2026 powered by Fetch.ai's multi-agent framework. Takes a single morning prompt and returns five personalized cards — real-time weather, a matched outfit, a curated playlist, an energy plan, and UCLA dining picks — generated by agents on ASI:One Agentverse with live data from OpenWeatherMap, Spotify, and Mapbox.</p>
-
-            <div class="learned">
-              <h4>What I learned</h4>
-              <ul>
-                <li>Orchestrated multiple Fetch.ai uAgents on Agentverse behind a single prompt</li>
-                <li>Combined live data from OpenWeatherMap, Spotify and Mapbox into one response</li>
-                <li>Shipped a working multi-agent product in a hackathon weekend</li>
-              </ul>
-            </div>
+            <p class="text-sm md:text-base leading-relaxed flex-grow">A LAHacks 2026 morning app where Fetch.ai agents turn one prompt into five personalized cards.</p>
           </div>
         </div>
         </a>
@@ -316,7 +288,7 @@
               <span class="feature-tag">Design</span>
               <h2 class="rounded-4xl bg-subcard py-1 px-5 text-xl font-bold gradient-text-yellow">One 4 One</h2>
               <h3 class="feature-sub">(Belt Buckle Concept)</h3>
-              <p>A sculpted skull on a winged sword over a silver iron cross, cast in sterling silver. Fits a 32&nbsp;mm belt, in black or oxblood leather.</p>
+              <p>A sculpted skull on a winged sword over a silver iron cross, cast in sterling silver.</p>
               <span class="feature-cta">View the 3D concept &rarr;</span>
             </div>
           </div>

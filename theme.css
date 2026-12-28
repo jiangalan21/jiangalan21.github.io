@@ -225,3 +225,30 @@ body { background: transparent; }
 @keyframes void-drift { from { transform: translate(-30px, 0); } to { transform: translate(30px, -16px); } }
 @keyframes void-twinkle { 0%, 100% { opacity: var(--o); } 50% { opacity: .06; } }
 @media (prefers-reduced-motion: reduce) { .void-streams, .void .dust { animation: none; } }
+
+/* Landing page projects: compact so onda, Lane, Dayger and the buckle fit in one screen on desktop.
+   Full descriptions and "What I learned" stay on projects.html. */
+.section-link { color: inherit; text-decoration: none; }
+.section-link:hover { opacity: .8; }
+#projects:has(.landing-grid) > div { margin-top: 1.25rem; gap: 1rem; }
+#projects:has(.landing-grid) > div > * { margin-block: 0 !important; }
+.landing-grid { gap: 1.25rem !important; }
+.landing-grid > a, .landing-grid > div { width: 100%; height: 100%; }
+.landing-grid > a > .card-effect-5 { height: 100%; }
+.landing-grid .bg-card { padding: 1rem 1.1rem 1.1rem !important; gap: .65rem; }
+.landing-grid .bg-card > * { margin-block: 0 !important; }
+.landing-grid .bg-card h2 { font-size: 1.15rem !important; }
+.landing-grid .bg-card .text-center > :nth-child(2) { font-size: .85rem; }
+.landing-grid .aspect-video { aspect-ratio: 16 / 7.5; }
+.landing-grid .flex-wrap { gap: .35rem; }
+.landing-grid .bg-card span.border { font-size: .72rem !important; padding: .1rem .5rem !important; gap: .3rem !important; }
+.landing-grid .bg-card span.border svg { width: 13px !important; height: 13px !important; }
+.landing-grid .bg-card > p { font-size: .875rem !important; line-height: 1.5; }
+.landing-grid + .feature-card .feature-inner, #projects:has(.landing-grid) .feature-inner { gap: 1.25rem; padding: 1rem 1.5rem 1rem 1rem; }
+#projects:has(.landing-grid) .feature-media { aspect-ratio: auto; height: 10rem; }
+#projects:has(.landing-grid) .feature-body { gap: .3rem; }
+#projects:has(.landing-grid) .feature-body .bg-subcard { font-size: 1.5rem !important; }
+#projects:has(.landing-grid) .feature-body p { line-height: 1.5; font-size: .9rem; }
+@media (min-width: 768px) {
+  #projects:has(.landing-grid) .feature-inner { grid-template-columns: 1fr 1fr; }
+}
