@@ -22,6 +22,7 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'details-toggle';
+    btn.setAttribute('data-track-ignore', '');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', wrap.id);
     btn.innerHTML = '<span>Details</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -35,6 +36,8 @@
       btn.setAttribute('aria-expanded', String(open));
       wrap.classList.toggle('open', open);
       if (desc) desc.classList.toggle('expanded', open);
+      var title = card.querySelector('h2');
+      if (open && title && window.aj) window.aj.track('project_details', { project: title.textContent.trim() });
     });
   });
 })();

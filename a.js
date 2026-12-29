@@ -1,6 +1,7 @@
 /* Portfolio analytics beacon. No cookies. Skipped when Global Privacy Control is on.
    Visit any page with ?notrack to stop counting this browser (?track turns it back on).
-   Custom events: window.aj.track('name', { any: 'props' }) or data-track="name" on a link. */
+   Custom events: window.aj.track('name', { any: 'props' }) or data-track="name" on a link
+   (add data-project="…" to say which project). */
 (function () {
   var E = 'https://portfolio-analytics.jiangalan21.workers.dev';
   var aj = (window.aj = window.aj || {});
@@ -42,7 +43,9 @@
 
   aj.track = function (name, props) { send({ t: 'ev', n: String(name), props: props || undefined }); };
   document.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest('[data-track]');
-    if (el) aj.track(el.getAttribute('data-track'));
+    if (!e.target.closest || e.target.closest('[data-track-ignore]')) return;
+    var el = e.target.closest('[data-track]');
+    // data-project="onda" on a project link records which project; the page it was on is sent with every event.
+    if (el) aj.track(el.getAttribute('data-track'), el.dataset.project ? { project: el.dataset.project } : undefined);
   }, true);
 })();
