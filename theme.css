@@ -270,6 +270,9 @@ body { background: transparent; }
 #projects:has(.carousel) { overflow-x: clip; }
 .carousel { --panel-w: min(780px, 100%); position: relative; margin-top: 2.5rem; }
 .carousel-stage { position: relative; transition: height .45s var(--glide); }
+.carousel.ready:not(.intro) { transition: opacity .9s var(--glide), translate .9s var(--glide); }
+.carousel.intro { opacity: 0; translate: 0 18px; }
+.carousel.intro .panel, .carousel.intro .carousel-stage { transition: none !important; }
 .carousel:not(.ready) .carousel-stage { display: grid; gap: 3rem; }
 .carousel:not(.ready) .carousel-arrow { display: none; }
 .carousel.ready .panel {
@@ -298,10 +301,10 @@ body { background: transparent; }
 
 .panel-items { display: flex; flex-direction: column; gap: 1rem; }
 .panel-items[hidden] { display: none; }
-.panel.active .panel-items > * { animation: bar-in .45s var(--glide) both; }
-.panel.active .panel-items > :nth-child(2) { animation-delay: .06s; }
-.panel.active .panel-items > :nth-child(3) { animation-delay: .12s; }
-.panel.active .panel-items > :nth-child(4) { animation-delay: .18s; }
+.carousel.moved .panel.active .panel-items > * { animation: bar-in .45s var(--glide) both; }
+.carousel.moved .panel.active .panel-items > :nth-child(2) { animation-delay: .06s; }
+.carousel.moved .panel.active .panel-items > :nth-child(3) { animation-delay: .12s; }
+.carousel.moved .panel.active .panel-items > :nth-child(4) { animation-delay: .18s; }
 .panel.leaving .panel-items { opacity: 0; transition: opacity .22s ease; }
 @keyframes bar-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
