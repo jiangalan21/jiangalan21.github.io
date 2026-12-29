@@ -1,7 +1,7 @@
 // Projects page: each card's description and "What I learned" start collapsed.
 // An arrow button reveals them. Without JS everything stays visible.
 (function () {
-  var cards = document.querySelectorAll('#software .bg-card');
+  var cards = document.querySelectorAll('#software .bg-card, .panel .bg-card');
   cards.forEach(function (card, i) {
     // The description stays visible as a two-line preview; the rest folds away.
     var desc = Array.prototype.find.call(card.children, function (el) { return el.tagName === 'P'; });
