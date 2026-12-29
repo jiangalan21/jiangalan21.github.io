@@ -250,3 +250,16 @@ body { background: transparent; }
 @media (min-width: 768px) {
   #projects:has(.landing-grid) .feature-inner { grid-template-columns: 1fr 1fr; }
 }
+
+/* Projects page: collapsible card details (built by details.js) */
+.details-toggle { display: inline-flex; align-items: center; gap: .35rem; align-self: flex-start; color: var(--muted); font-size: .85rem; cursor: pointer; background: none; border: 0; padding: .15rem 0; transition: color .25s ease; }
+.details-toggle:hover, .details-toggle:focus-visible { color: var(--foreground); }
+.details-toggle svg { transition: transform .35s var(--glide); }
+.details-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.card-details { display: grid; grid-template-rows: 0fr; width: 100%; transition: grid-template-rows .4s var(--glide); margin-top: 0 !important; }
+.card-details.open { grid-template-rows: 1fr; }
+.card-details-inner { overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: 1rem; }
+.card-details.open .card-details-inner { padding-top: .25rem; }
+.card-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.card-preview.expanded { display: block; -webkit-line-clamp: unset; }
+#software .grid { align-items: start; }
