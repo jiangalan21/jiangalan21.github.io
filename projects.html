@@ -144,6 +144,8 @@
           </div>
         </div>
 
+        </a>
+
         <!-- Project Card - AI/Deep Learning R&D -->
         <div class="card-effect-5 border rounded-xl hover:scale-105 shadow-xl shadow-black/20 hover:shadow-black/50 transition-all duration-300 ease-in-out">
           <div class="h-full flex flex-col space-y-4 p-6 bg-card rounded-xl relative z-10 items-center">
@@ -180,14 +182,88 @@
                 Jupyter
               </span>
             </div>
-            <p class="text-sm md:text-base leading-relaxed flex-grow">From scratch to state-of-the-art, this is my hands-on dive into modern AI. I participated in an LLM optimization competition, where I fine-tuned the Qwen3-4B model for graduate-level math reasoning using Supervised Fine-Tuning and Reinforcement Learning. I explored how inference-time techniques like Chain-of-Thought and Self-Consistency can sharpen a model's logic without ever touching a single weight.</p>
+            <p class="text-sm md:text-base leading-relaxed flex-grow">From scratch to state-of-the-art, this is my hands-on dive into modern AI. I participated in an LLM optimization competition, where I fine-tuned the Qwen3-4B model for graduate-level math reasoning using Supervised Fine-Tuning (QLoRA), and identified reinforcement learning as the next step. I explored how inference-time techniques like Chain-of-Thought and Self-Consistency can sharpen a model's logic without ever touching a single weight.</p>
 
             <div class="learned">
               <h4>What I learned</h4>
               <ul>
-                <li>Fine-tuned an LLM with supervised fine-tuning and reinforcement learning</li>
+                <li>Fine-tuned an LLM with QLoRA supervised fine-tuning, and scoped reinforcement learning as the next improvement</li>
                 <li>Measured how Chain-of-Thought and Self-Consistency improve reasoning at inference time</li>
                 <li>Trained and evaluated within Kaggle&rsquo;s GPU and time limits</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card - Wildfire Ignition Risk -->
+        <a href="https://github.com/jiangalan21/wildfire-ignition-risk" data-track="wildfire_repo_open" target="_blank" rel="noopener noreferrer">
+        <div class="card-effect-5 border rounded-xl hover:scale-105 shadow-xl shadow-black/20 hover:shadow-black/50 transition-all duration-300 ease-in-out">
+          <div class="h-full flex flex-col space-y-4 p-6 bg-card rounded-xl relative z-10 items-center">
+            <div class="text-center">
+              <h2 class="rounded-4xl bg-subcard py-1 px-5 text-xl font-bold gradient-text-yellow">Wildfire Risk</h2>
+              <h3 class="text-lg">(Bayesian Networks, ML Research)</h3>
+            </div>
+            <div class="w-full aspect-video rounded-xl overflow-hidden">
+              <img loading="lazy" class="w-full h-full object-cover" src="/logos/wildfire-card.webp" alt="Bayesian network learned by hill climbing for wildfire ignition">
+            </div>
+            <div class="flex flex-wrap gap-2 justify-center">
+              <span class="flex items-center gap-2 border border-blue-500 rounded-2xl py-1 px-3">
+                <svg width="22" height="22" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path fill="#3776AB" d="M24.04 4C14.7 4 15.14 7.54 15.14 7.54L15.17 11.2H24.28V12.48H11.53C11.53 12.48 4 13.23 4 22.56C4 31.89 10.51 31.43 10.51 31.43H13.62V27.11C13.62 27.11 13.41 21.92 18.66 21.92H29.61C29.61 21.92 34.6 21.75 34.6 16.89V8.6C34.6 8.6 35.13 4 24.04 4ZM19.29 7.42C20.17 7.42 20.89 8.14 20.89 9.02C20.89 9.9 20.17 10.62 19.29 10.62C18.41 10.62 17.69 9.9 17.69 9.02C17.69 8.14 18.41 7.42 19.29 7.42Z"/>
+                </svg>
+                Python
+              </span>
+              <span class="flex items-center gap-2 border border-indigo-400 rounded-2xl py-1 px-3">pandas</span>
+            </div>
+            <p class="text-sm md:text-base leading-relaxed flex-grow">Where do wildfires start? Our team predicted the daily chance of a fire starting in each square mile of San Diego County, from a 17-million-row table of ten years of fire records joined to weather, terrain and vegetation data. I designed the experimental network structures, including a BIC hill-climbing search whose learned network beat every hand-built model on the held-out 2023&ndash;2024 fire seasons (ROC-AUC 0.829).</p>
+
+            <div class="learned">
+              <h4>What I learned</h4>
+              <ul>
+                <li>Designed and compared Bayesian network structures, from expert DAGs to structures learned from data</li>
+                <li>Scored structure search with BIC and checked that the learned network stays stable across data splits</li>
+                <li>Evaluated rare-event predictions with log-loss, PR-AUC and day-level bootstrap confidence intervals</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        </a>
+
+        <!-- Project Card - NBA Height vs Scoring -->
+        <a href="https://jiangalan21.github.io/nba-height-scoring/" data-track="nba_report_open" target="_blank" rel="noopener noreferrer">
+        <div class="card-effect-5 border rounded-xl hover:scale-105 shadow-xl shadow-black/20 hover:shadow-black/50 transition-all duration-300 ease-in-out">
+          <div class="h-full flex flex-col space-y-4 p-6 bg-card rounded-xl relative z-10 items-center">
+            <div class="text-center">
+              <h2 class="rounded-4xl bg-subcard py-1 px-5 text-xl font-bold gradient-text-yellow">Does Height Matter?</h2>
+              <h3 class="text-lg">(NBA Data Analysis)</h3>
+            </div>
+            <div class="w-full aspect-video rounded-xl overflow-hidden">
+              <img loading="lazy" class="w-full h-full object-cover" src="/logos/nba-card.webp" alt="Scatter plot of NBA player height against points per game, colored by position">
+            </div>
+            <div class="flex flex-wrap gap-2 justify-center">
+              <span class="flex items-center gap-2 border border-blue-500 rounded-2xl py-1 px-3">
+                <svg width="22" height="22" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path fill="#3776AB" d="M24.04 4C14.7 4 15.14 7.54 15.14 7.54L15.17 11.2H24.28V12.48H11.53C11.53 12.48 4 13.23 4 22.56C4 31.89 10.51 31.43 10.51 31.43H13.62V27.11C13.62 27.11 13.41 21.92 18.66 21.92H29.61C29.61 21.92 34.6 21.75 34.6 16.89V8.6C34.6 8.6 35.13 4 24.04 4ZM19.29 7.42C20.17 7.42 20.89 8.14 20.89 9.02C20.89 9.9 20.17 10.62 19.29 10.62C18.41 10.62 17.69 9.9 17.69 9.02C17.69 8.14 18.41 7.42 19.29 7.42Z"/>
+                </svg>
+                Python
+              </span>
+              <span class="flex items-center gap-2 border border-indigo-400 rounded-2xl py-1 px-3">pandas</span>
+              <span class="flex items-center gap-2 border border-violet-400 rounded-2xl py-1 px-3">statsmodels</span>
+              <span class="flex items-center gap-2 border border-orange-400 rounded-2xl py-1 px-3">
+                <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path fill="#F37626" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                </svg>
+                Jupyter
+              </span>
+            </div>
+            <p class="text-sm md:text-base leading-relaxed flex-grow">Does being taller actually help NBA players score? Our team merged two public datasets covering thousands of players, then compared height and scoring within each position. Height separates positions sharply, but height alone barely moves points per game; minutes on the court matter far more. I led most of the core work: cleaning and merging the data, building the graphs, interpreting the results and writing the report.</p>
+
+            <div class="learned">
+              <h4>What I learned</h4>
+              <ul>
+                <li>Cleaned and merged messy real-world datasets, standardizing player names so the tables join correctly</li>
+                <li>Used exploratory plots and regression to test a hypothesis within groups</li>
+                <li>Wrote up findings, limitations and ethics for a general audience</li>
               </ul>
             </div>
           </div>
