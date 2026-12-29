@@ -262,5 +262,6 @@ body { background: transparent; }
 .card-details.open { grid-template-rows: 1fr; }
 .card-details-inner { overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: 1rem; }
 .card-details.open .card-details-inner { padding-top: .25rem; }
-.card-details-inner > p { color: var(--foreground); opacity: .88; }
+.card-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.card-preview.expanded { display: block; -webkit-line-clamp: unset; }
 #software .grid { align-items: start; }
