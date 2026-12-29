@@ -271,7 +271,7 @@
         </a>
 
         <!-- Project Card - Lane -->
-        <a href="https://www.figma.com/make/i1HyGPxy0XxNIDLt3oHXca/Render-frontend-web-stack?t=GjIddNCoAKNhYYgI-1" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/jiangalan21/Lane" target="_blank" rel="noopener noreferrer">
         <div class="card-effect-5 border rounded-xl hover:scale-105 shadow-xl shadow-black/20 hover:shadow-black/50 transition-all duration-300 ease-in-out">
           <div class="h-full flex flex-col space-y-4 p-6 bg-card rounded-xl relative z-10 items-center">
             <div class="text-center">
@@ -302,14 +302,24 @@
                 DynamoDB
               </span>
             </div>
-            <p class="text-sm md:text-base leading-relaxed flex-grow">A sporadic-notification diary app, similar to BeReal, that sends push notifications prompting spontaneous multi-media memory entries into a personal library. Built with a secure AWS S3 media pipeline for low-latency uploads, with AI-powered categorization and DynamoDB-based retrieval to help you document your life's story without the noise of social media.</p>
+            <p class="text-sm md:text-base leading-relaxed flex-grow">A private diary that sends one push notification a day, at a random moment, asking you to capture what's happening with a photo and a few words. Each memory becomes its own exhibit in a minimal "endless museum", and Tonight brings a random past memory back. Live as an installable web app, built serverless on AWS: Cognito sign-in, API Gateway and Lambda, DynamoDB, S3 uploads straight from the phone, Web Push on a schedule, and deploys from GitHub Actions with OIDC.</p>
 
             <div class="learned">
               <h4>What I learned</h4>
               <ul>
-                <li>Took a product from a written problem statement to a Figma prototype to React</li>
+                <li>Took a product from a written problem statement to a Figma prototype to a live app</li>
                 <li>Designed private media uploads to S3 with presigned URLs</li>
-                <li>Shaped notifications as the core feature, not an add-on</li>
+                <li>Built Web Push end to end: VAPID signing, per-device encryption, a randomized hourly scheduler</li>
+                <li>Shipped with infrastructure as code, keyless CI/CD and alarms</li>
+              </ul>
+            </div>
+
+            <div class="learned">
+              <h4>Where it's going</h4>
+              <ul>
+                <li>Special days, streaks, and a yearly AI "Lane Wrapped" recap</li>
+                <li>Calendar-aware prompts that avoid your meetings</li>
+                <li>Long term: a minimalist social museum within my brand, BURNOUT, where reflection stays private by default</li>
               </ul>
             </div>
           </div>
