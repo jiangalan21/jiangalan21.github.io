@@ -13,7 +13,9 @@
   var pos = []; // each panel's slot: 0 = focus, -1 = left, 1, 2 = right
   var timers = [];
 
-  carousel.classList.add('ready');
+  // First paint: put every section straight into its slot, then fade the whole
+  // carousel up like the landing hero (no sliding in from the middle).
+  carousel.classList.add('intro', 'ready');
   // Cards here skip the page's scroll-in reveal; the carousel animates them itself.
   carousel.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
 
@@ -64,6 +66,7 @@
   }
 
   function move(step) {
+    carousel.classList.add('moved');
     focus = (focus + step + n) % n;
     render(true);
     history.replaceState(null, '', '#' + ids[focus]);
@@ -80,4 +83,8 @@
   }
 
   render(false);
+  void carousel.offsetWidth;
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { carousel.classList.remove('intro'); });
+  });
 })();
