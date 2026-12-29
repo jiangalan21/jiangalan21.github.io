@@ -8,6 +8,7 @@ type Totals = { pageviews: number; visitors: number; avg_ms: number | null; boun
 type Row = { label: string | null; n: number };
 type PageRow = { path: string; pv: number; uv: number; avg_ms: number | null };
 type DayRow = { day: string; pv: number; uv: number };
+export type ProjectRow = { project: string; path: string; opens: number; details: number; people: number };
 
 export type DashData = {
   range: number;
@@ -23,12 +24,13 @@ export type DashData = {
   events: Row[];
   bots: Row[];
   recent: RecentRow[];
+  projects: ProjectRow[];
 };
 
 export type RecentRow = {
   ts: number; type: string; name: string | null; path: string; referrer: string | null;
   visitor: string; country: string | null; browser: string | null; os: string | null; device: string | null;
-  duration_ms: number | null; interacted: number; is_bot: number; bot_reason: string | null;
+  duration_ms: number | null; interacted: number; is_bot: number; bot_reason: string | null; project: string | null;
 };
 const RECENT_LIMIT = 100;
 const TIME_ZONE = "America/Los_Angeles";
@@ -65,7 +67,7 @@ async function top(env: Env, column: string, since: number, where = HUMAN_PV, li
 export async function loadDash(env: Env, range: number, now = Date.now()): Promise<DashData> {
   const today = Math.floor(now / DAY) * DAY;
   const since = today - (range - 1) * DAY;
-  const [current, previous, dailyRows, pages, referrers, countries, devices, browsers, events, bots, recent] = await Promise.all([
+  const [current, previous, dailyRows, pages, referrers, countries, devices, browsers, events, bots, recent, projects] = await Promise.all([
     totals(env, since, now + 1),
     totals(env, since - range * DAY, since),
     env.DB.prepare(
@@ -87,9 +89,23 @@ export async function loadDash(env: Env, range: number, now = Date.now()): Promi
     top(env, "name", since, "type = 'ev' AND is_bot = 0", 12),
     top(env, "bot_reason", since, "is_bot = 1"),
     env.DB.prepare(
-      `SELECT ts, type, name, path, referrer, visitor, country, browser, os, device, duration_ms, interacted, is_bot, bot_reason
+      `SELECT ts, type, name, path, referrer, visitor, country, browser, os, device, duration_ms, interacted, is_bot, bot_reason,
+              json_extract(props, '$.project') AS project
        FROM events ORDER BY ts DESC LIMIT ${RECENT_LIMIT}`,
     ).all<RecentRow>(),
+    // Which projects people open (project_open: clicked through to the project) or expand
+    // (project_details: opened its Details), split by the page they were on.
+    env.DB.prepare(
+      `SELECT json_extract(props, '$.project') AS project, path,
+              SUM(name = 'project_open') AS opens, SUM(name = 'project_details') AS details,
+              COUNT(DISTINCT visitor) AS people
+       FROM events
+       WHERE type = 'ev' AND is_bot = 0 AND name IN ('project_open', 'project_details') AND ts >= ?
+         AND json_extract(props, '$.project') IS NOT NULL
+       GROUP BY project, path ORDER BY opens + details DESC, project LIMIT 40`,
+    )
+      .bind(since)
+      .all<ProjectRow>(),
   ]);
 
   // Every day in the range gets a point, including days with no visits.
@@ -102,6 +118,7 @@ export async function loadDash(env: Env, range: number, now = Date.now()): Promi
   return {
     range, since, totals: current, previous, daily,
     pages: pages.results, referrers, countries, devices, browsers, events, bots, recent: recent.results,
+    projects: projects.results,
   };
 }
 
@@ -180,7 +197,10 @@ function feed(rows: RecentRow[]): string {
   if (!rows.length) return `<p class="empty">No activity yet.</p>`;
   const body = rows
     .map((r) => {
-      const what = r.type === "ev" ? `Event <b>${esc(r.name)}</b> on` : "Viewed";
+      const what = r.type !== "ev" ? "Viewed"
+        : r.name === "project_open" && r.project ? `Opened project <b>${esc(r.project)}</b> from`
+        : r.name === "project_details" && r.project ? `Expanded details of <b>${esc(r.project)}</b> on`
+        : `Event <b>${esc(r.name)}</b>${r.project ? ` (${esc(r.project)})` : ""} on`;
       const from = r.referrer ? ` from ${esc(r.referrer)}` : "";
       const stay = r.type === "pv" ? (r.duration_ms == null ? "still open / no exit sent" : `stayed ${fmtDur(r.duration_ms)}${r.interacted ? "" : ", no interaction"}`) : "";
       const who = [r.country, r.device, r.browser && r.os ? `${r.browser} on ${r.os}` : r.browser].filter(Boolean).map(esc).join(" · ");
@@ -189,6 +209,17 @@ function feed(rows: RecentRow[]): string {
     })
     .join("");
   return `<table class="feed"><tr><th>Time (Pacific)</th><th>Visitor</th><th>Activity</th></tr>${body}</table>`;
+}
+
+const PAGE_NAME: Record<string, string> = { "/": "Landing page", "/index.html": "Landing page", "/projects.html": "Projects page" };
+
+function projectsTable(rows: ProjectRow[]): string {
+  const body = rows.length
+    ? rows
+        .map((r) => `<tr><td class="lbl">${esc(r.project)}</td><td>${esc(PAGE_NAME[r.path] ?? r.path)}</td><td class="num">${fmtInt(r.opens)}</td><td class="num">${fmtInt(r.details)}</td><td class="num">${fmtInt(r.people)}</td></tr>`)
+        .join("")
+    : `<tr><td class="empty" colspan="5">No project clicks yet</td></tr>`;
+  return `<section class="card" style="margin-bottom:1rem"><h2>Projects</h2><table><tr><th>Project</th><th style="text-align:left">Clicked from</th><th>Opened</th><th>Expanded</th><th>People</th></tr>${body}</table><p class="sub-note">Opened = clicked through to the project's link or page. Expanded = opened its Details on the projects page.</p></section>`;
 }
 
 export function renderDash(d: DashData, email: string): string {
@@ -228,7 +259,7 @@ td{position:relative}.num{text-align:right;font-variant-numeric:tabular-nums;wid
 .empty{color:var(--muted)}
 .feed td{vertical-align:top;padding:.55rem .75rem .55rem 0;border-top:1px solid var(--faint)}.feed th{text-align:left}
 .feed .when{white-space:nowrap;color:var(--muted);width:9.5rem;font-variant-numeric:tabular-nums}.feed .vis{font:12px ui-monospace,monospace;color:var(--accent)}
-.feed .sub{color:var(--muted);font-size:.8rem}.feed tr.is-bot{opacity:.5}.tag{margin-left:.5rem;font-size:.72rem;padding:.05rem .45rem;border-radius:999px;background:var(--faint);color:var(--down)}.note{color:var(--muted);font-size:.8rem;margin-top:2rem}
+.feed .sub{color:var(--muted);font-size:.8rem}.feed tr.is-bot{opacity:.5}.tag{margin-left:.5rem;font-size:.72rem;padding:.05rem .45rem;border-radius:999px;background:var(--faint);color:var(--down)}.note{color:var(--muted);font-size:.8rem;margin-top:2rem}.sub-note{color:var(--muted);font-size:.8rem;margin:.6rem 0 0}
 </style></head><body><main>
 <header><h1>Portfolio analytics</h1><nav>${ranges}</nav></header>
 <div class="tiles">
@@ -238,6 +269,7 @@ ${tile("Avg time on page", fmtDur(t.avg_ms), delta(t.avg_ms, p.avg_ms))}
 ${tile("Bounce rate", fmtPct(t.bounce), delta(t.bounce, p.bounce, true))}
 </div>
 <section class="card chart"><h2>Per day</h2><div class="legend"><span><i style="background:var(--accent)"></i>Pageviews</span><span><i style="background:var(--line)"></i>Visitors</span></div>${chart(d.daily)}</section>
+${projectsTable(d.projects)}
 <section class="card" style="margin-bottom:1rem"><h2>Pages</h2><table><tr><th>Path</th><th>Views</th><th>Visitors</th><th>Avg time</th></tr>${pages}</table></section>
 <div class="grid2">
 ${table("Referrers", d.referrers)}

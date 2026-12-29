@@ -92,6 +92,27 @@ describe("GET /dash", () => {
   });
 });
 
+describe("project clicks", () => {
+  it("counts project opens and detail expands per project and page, without bots", async () => {
+    mockCerts();
+    await beacon({ t: "ev", n: "project_open", p: "/", props: { project: "onda" } });
+    await beacon({ t: "ev", n: "project_open", p: "/", props: { project: "onda" } }, { ip: "203.0.113.60" });
+    await beacon({ t: "ev", n: "project_details", p: "/projects.html", props: { project: "onda" } });
+    await beacon({ t: "ev", n: "project_open", p: "/projects.html", props: { project: "Lane" } });
+    await beacon({ t: "ev", n: "project_open", p: "/", props: { project: "Dayger" } }, { ua: "curl/8.0" });
+
+    const html = await (await dash(await token())).text();
+    const table = html.slice(html.indexOf("<h2>Projects</h2>"), html.indexOf("<h2>Pages</h2>"));
+    expect(table).toContain('<td class="lbl">onda</td><td>Landing page</td><td class="num">2</td><td class="num">0</td><td class="num">2</td>');
+    expect(table).toContain('<td class="lbl">onda</td><td>Projects page</td><td class="num">0</td><td class="num">1</td>');
+    expect(table).toContain('<td class="lbl">Lane</td><td>Projects page</td><td class="num">1</td>');
+    expect(table).not.toContain("Dayger");
+    const feed = html.slice(html.indexOf("Recent activity"));
+    expect(feed).toContain("Opened project <b>onda</b> from");
+    expect(feed).toContain("Expanded details of <b>onda</b> on");
+  });
+});
+
 describe("routing", () => {
   it("sends the bare Worker address to /dash and accepts a trailing slash", async () => {
     const root = await call(new Request("https://analytics.example.workers.dev/"));
